@@ -6,8 +6,9 @@
 # tool runs in every folder that holds its lockfile, the root and each
 # sub-project (a lockfile in a folder the walk skips, an installed, vendored,
 # built or generated tree or a testdata fixture, as project_dirs lists them, makes
-# no project; Trivy and license_gaps.py still read the whole tree), and each Node
-# project must have its packages installed. Policy files: deny.toml
+# no project; Trivy still reads the whole tree, and license_gaps.py does whenever at
+# least one Node lockfile lies outside those folders), and each Node project must have
+# its packages installed. Policy files: deny.toml
 # (Rust; a project's own, else the root's), .trivy-license.yaml (Node, Go,
 # licence text), PY_ALLOW below (Python). A dependency with no licence at all
 # fails too: cargo-deny and pip-licenses reject it, and license_gaps.py (Node)
@@ -192,8 +193,9 @@ go_modules=()
 go_ignores=()
 while IFS= read -r d <&3; do
 	[[ -n ${d} ]] || continue
-	# The first module line only; sed stops there, so a second one cannot break the pipe. Its own
-	# complaint (a permission, an I/O error) names the cause, so it is printed as find's are.
+	# The first module line only; sed quits there, so a second module line never reaches the capture.
+	# Its own complaint (a permission, an I/O error) names the cause, so it is printed as find's is:
+	# after a prefix, through shown, on stderr, with the summary beside it.
 	if out="$(sed -n '/^module[[:space:]]/{s/^module[[:space:]]\{1,\}"\{0,1\}\([^"[:space:]]*\).*/\1/p;q;}' "${d}/go.mod" 2>&1)"; then
 		m="${out}"
 		# go-licenses takes each --ignore as a list split at commas, and no module path go accepts
@@ -206,9 +208,9 @@ while IFS= read -r d <&3; do
 			go_ignores+=(--ignore "${m}")
 		fi
 	else
-		printf '%s\n' "cannot read $(shown "${d}")/go.mod: its module is checked without being told to skip itself"
+		printf '%s\n' "cannot read $(shown "${d}")/go.mod: its module is checked without being told to skip itself" >&2
 		while IFS= read -r line; do
-			printf '%s\n' "sed reported: $(shown "${line}")"
+			printf '%s\n' "sed reported: $(shown "${line}")" >&2
 		done <<<"${out}"
 		status=1
 	fi
@@ -229,7 +231,7 @@ hidden_by_ignores() {
 		for m in ${go_modules[@]+"${go_modules[@]}"}; do [[ "${mod}" != "${m}" ]] || mine=1; done
 		((mine == 0)) || continue
 		for m in ${go_modules[@]+"${go_modules[@]}"}; do
-			if [[ ${p} == "${m}"* ]]; then
+			if [[ "${p}" == "${m}"* ]]; then
 				printf '%s\n' "go-licenses would skip the package $(shown "${p}") (module $(shown "${mod:-none}")) with the tree's module $(shown "${m}"): it matches an ignored path by prefix, so its licence is not checked"
 				hit=1
 			fi
@@ -239,12 +241,20 @@ hidden_by_ignores() {
 }
 # Trivy and go-licenses read licences from the module cache, hence the download first.
 # proxy.golang.org lists v2.0.0-alpha.1, v2.0.0 and v2.0.1 of go-licenses (checked
-# 2026-10-25); `go run` checks the download against sum.golang.org.
+# 2026-10-25); `go run` checks the download against sum.golang.org. The prefix check and the
+# licence check both run once the download has: either failing fails the audit, and a prefix hit
+# does not hide what go-licenses itself would report about the same module.
 while IFS= read -r d <&3; do
 	[[ -n ${d} ]] || continue
 	printf '%s\n' "== Go: go-licenses check, unknown licences fail ($(shown "${d}"))"
-	(cd "${d}" && bounded go mod download && hidden_by_ignores && bounded go run github.com/google/go-licenses/v2@v2.0.1 check \
-		${go_ignores[@]+"${go_ignores[@]}"} --disallowed_types=forbidden,restricted,unknown ./...) || status=1
+	(
+		cd "${d}" && bounded go mod download || exit 1
+		rc=0
+		hidden_by_ignores || rc=1
+		bounded go run github.com/google/go-licenses/v2@v2.0.1 check \
+			${go_ignores[@]+"${go_ignores[@]}"} --disallowed_types=forbidden,restricted,unknown ./... || rc=1
+		exit "${rc}"
+	) || status=1
 done 3<<<"${go_dirs}"
 
 echo "== Trivy: licence categories (.trivy-license.yaml)"
