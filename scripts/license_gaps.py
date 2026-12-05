@@ -66,11 +66,15 @@ from pathlib import Path
 # Three values that are not a licence: npm's UNLICENSED, SPDX's NONE (the package states it
 # has no licence) and SPDX's NOASSERTION (no statement is made at all). Each is a gap.
 NOT_A_LICENCE = {"UNLICENSED", "NONE", "NOASSERTION"}
-# What a value is compared without: controls, format characters (a zero-width space, a byte
-# order mark, a soft hyphen), separators and spaces, so UNLICENSED followed by a zero-width space is
-# still UNLICENSED, and a value of nothing but them is empty. Spaces (Zs) are ignored on purpose:
-# NO ASSERTION or UN LICENSED is still a gap, and no licence id is one of the three spelt apart.
-UNSEEN = ("Cc", "Cf", "Zl", "Zp", "Zs")
+# How a value is compared: in its compatibility decomposition (NFKD: a fullwidth or styled
+# letter is the plain one, a dotted capital I is I and a mark), keeping only letters, digits,
+# punctuation and symbols (Unicode L, N, P, S). Everything else is dropped: controls, format
+# characters (a zero-width space, a byte order mark, a soft hyphen), separators and spaces,
+# combining marks and variation selectors, surrogates and private-use characters. So UNLICENSED
+# with any of them beside or inside it is still UNLICENSED, and a value of nothing but them is
+# empty. Spaces are dropped on purpose: NO ASSERTION or UN LICENSED is still a gap, and no
+# licence id is one of the three spelt apart.
+KEPT = ("L", "N", "P", "S")
 USAGE = "Usage: license_gaps.py node PROJECT_ROOT [PROJECT ...]"
 NO_PACKAGE_JSON = "a link to a package's folder that holds no package.json"
 # A manifest is opened without following a link, and without waiting: a fifo opens at once and
@@ -208,8 +212,11 @@ def install_of(package):
 
 
 def holds_a_package(node_modules, manifests, accepted):
-    """True when NODE_MODULES, a real path, holds a package: a package root with a package.json, or
-    a link to one that the walk vouches for (a pnpm or workspace link)."""
+    """True when NODE_MODULES, a real path, holds a package: a package root with a package.json, a
+    link to one that the walk vouches for (a pnpm or workspace link), or a vouched scope link
+    (node_modules/@scope) whose real target holds a package root the walk recorded. Every path here
+    is a real one: the walk follows no link under the resolved root, and realpath (not strict)
+    raises on no link a vouched one could be."""
     packages = [manifest.parent for manifest in manifests]
     packages += [link for link in accepted if at_package_place(link)]
     if any(install_of(package) == node_modules for package in packages):
@@ -226,7 +233,8 @@ def declared_licences(meta):
     of either. As in npm, `license` decides alone when it is there, and the
     deprecated `licenses` only when it is not. Empty values, npm's `UNLICENSED`, SPDX's
     `NONE` (no licence) and `NOASSERTION` (no assertion made), in any case, are gaps, not
-    licences."""
+    licences, compared as KEPT says. The values are returned as written, stripped at the ends: only
+    whether any is left decides anything, and none is printed."""
     value = meta["license"] if meta.get("license") is not None else meta.get("licenses")
     values = []
     for item in value if isinstance(value, list) else [value]:
@@ -234,8 +242,9 @@ def declared_licences(meta):
             item = item.get("type")
         if not isinstance(item, str):
             continue
-        seen = "".join(ch for ch in item if unicodedata.category(ch) not in UNSEEN)
-        if seen and seen.upper() not in NOT_A_LICENCE:
+        bare = "".join(ch for ch in unicodedata.normalize("NFKD", item)
+                       if unicodedata.category(ch)[0] in KEPT)
+        if bare and bare.upper() not in NOT_A_LICENCE:
             values.append(item.strip())
     return values
 
@@ -255,7 +264,8 @@ def read_manifest(path):
         return None, type(exc).__name__
     try:
         # Checked on the descriptor before anything wraps it: os.open of a folder succeeds on
-        # Linux, so this S_ISREG check is what refuses one (and a fifo, a socket, a device).
+        # Linux, so this S_ISREG check is what refuses one (and a fifo or a device; a socket
+        # already fails os.open, with ENXIO, and is named by that error's type above).
         if not stat.S_ISREG(os.fstat(fd).st_mode):
             return None, "not a regular file"
         with open(fd, "rb", closefd=False) as manifest:
@@ -309,7 +319,8 @@ def main(argv=None):
     try:
         is_dir = stat.S_ISDIR(Path(argv[1]).stat().st_mode)
     except (OSError, ValueError) as exc:  # ValueError: a NUL byte in the name
-        why = shown(getattr(exc, "strerror", None) or type(exc).__name__)
+        why = ("a NUL byte in the name" if isinstance(exc, ValueError)
+               else shown(exc.strerror or type(exc).__name__))
         print(f"cannot read {shown(argv[1])}: {why}", file=sys.stderr)
         return 2
     if not is_dir:
@@ -358,13 +369,20 @@ def main(argv=None):
     # sentence would name the wrong cause.
     reported = [Path(exc.filename) for _, exc in unread if exc.filename] + sorted(refused)
     for project in argv[2:]:
-        # Path.resolve raises RuntimeError on a loop of links (Python 3.12) and ValueError on a NUL
-        # byte, before looked_at could name either: the project is named, the next still checked.
+        # Python 3.12's Path.resolve raises RuntimeError on a loop of links, and every version
+        # raises ValueError on a NUL byte, before looked_at could name either: the project is
+        # named, the next still checked. From 3.13 resolve (not strict) raises nothing on a loop,
+        # and looked_at below names it; an OSError is caught too, with its reason, should a platform
+        # raise one.
         try:
             here = Path(project).resolve()
-        except (OSError, RuntimeError, ValueError) as exc:  # from 3.13 a loop is OSError(ELOOP)
-            loop = isinstance(exc, RuntimeError) or getattr(exc, "errno", None) == errno.ELOOP
-            reason = "a loop of links" if loop else type(exc).__name__
+        except (OSError, RuntimeError, ValueError) as exc:
+            if isinstance(exc, RuntimeError) or getattr(exc, "errno", None) == errno.ELOOP:
+                reason = "a loop of links"
+            elif isinstance(exc, ValueError):
+                reason = "a NUL byte in the name"
+            else:
+                reason = shown(exc.strerror or type(exc).__name__)
             print(f"project not checked: {shown(project)} ({reason})")
             failed = True
             continue

@@ -91,7 +91,7 @@ for c in ${commits}; do
 		# identity, so it is offered for the head commit alone; an older one is named for a rewrite.
 		if [[ "$(shown "${author}")" == "${author}" ]]; then
 			printf '  it needs: Signed-off-by: %s\n' "${author}"
-		elif [[ ${c} == "${head}" ]]; then
+		elif [[ "${c}" == "${head}" ]]; then
 			echo "  its author holds characters that break a log line, so it is not printed: rewrite commit ${c:0:12} with a plain author and its sign-off (it is the newest commit: git commit --amend --reset-author --no-edit -s sets the author from your committer identity)"
 		else
 			echo "  its author holds characters that break a log line, so it is not printed: rewrite commit ${c:0:12} with a plain author and its sign-off"
