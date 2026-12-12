@@ -3,7 +3,8 @@
 Read from Andrew's mailbox on December 11, 2026. Every message there that
 mentions Love Burn, in any folder including Spam and Trash, is listed below.
 This log records what each message establishes. It is not the correspondence
-itself: the messages stay in the mailbox.
+itself: the messages stay in the mailbox. Updated December 12, 2026, after
+Andrew's reply to the offer was sent (message 4).
 
 Held back on purpose, because this repository is public: the grant amounts and
 the ticket and pass counts (the offer asks that amounts not be disclosed
@@ -21,6 +22,7 @@ Times are Denver time: MDT before November 1, 2026, MST after.
 | Was the offer accepted? | Andrew reports submitting the acceptance form. The date is not recorded | Andrew's report, December 10, 2026 |
 | Is there written confirmation of the acceptance? | **No.** No message in the mailbox confirms it | Searches below |
 | Have the Artist Sponsor ticket codes arrived? | No | Searches below |
+| Has Love Burn been asked to confirm? | Yes. No reply yet as of December 12, 2026 | Message 4 |
 
 The offer does not promise a confirmation email. It promises ticket codes
 within 10 to 15 business days of the completed form. The acceptance form is a
@@ -35,7 +37,7 @@ reported, not evidenced.
 
 ## Messages
 
-Three messages in two threads.
+Four messages in two threads.
 
 ### 1. Submission confirmation, received
 
@@ -95,8 +97,30 @@ sets out:
 | From | Andrew |
 | Subject | Fwd: Art Congratulations - Zencelades - Love Burn 2027 |
 
-Andrew forwarded message 2 to a co-artist. It is the only message Andrew has
-sent in either thread. Nothing has been sent from this mailbox to Love Burn.
+Andrew forwarded message 2 to a co-artist.
+
+### 4. Reply to the offer, sent
+
+| Field | Value |
+| --- | --- |
+| Date | Saturday, December 12, 2026, 2:11 AM MST |
+| From | Andrew |
+| To | Love Burn Art Committee, `art@theloveburn.com` |
+| Subject | Re: Art Congratulations - Zencelades - Love Burn 2027 |
+
+A reply on the offer thread, addressed to the Art Director. It is the first
+message sent from this mailbox to Love Burn. It says the acceptance form was
+submitted and no confirmation was seen, and asks for confirmation that it was
+received and that nothing else is needed to accept. It then asks four things:
+
+1. Funds: what the checkpoints are, roughly when each payment is released, and
+   whether anything is needed first.
+2. Tickets: when the Artist Sponsor ticket codes and the parking pass arrive.
+3. Updates: what progress updates Love Burn wants, and by when.
+4. Placement and power: when they are confirmed. The message says the project
+   is flexible on where the art goes.
+
+It adds that the team will most likely camp with a co-artist.
 
 ## What was searched
 
@@ -120,6 +144,5 @@ a different address.
 
 ## Next step
 
-Andrew writes to the Art Director at `art@theloveburn.com`, giving the project
-name and Art Project ID, to ask whether the acceptance form for Zencelades was
-received and when ticket codes will follow.
+Wait for the Art Director's reply to message 4, then record it here. The
+acceptance stays unconfirmed until that reply says otherwise.
