@@ -1,15 +1,17 @@
 # Love Burn correspondence log
 
-Read from Andrew's mailbox on December 11, 2026. Every message there that
-mentions Love Burn, in any folder including Spam and Trash, is listed below.
-This log records what each message establishes. It is not the correspondence
-itself: the messages stay in the mailbox. Updated December 12, 2026, after
-Andrew's reply to the offer was sent (message 4).
+Read from Andrew's mailboxes on December 11 and December 27, 2026. The first
+reading covered one mailbox. The second covered every account then signed in,
+and found that Love Burn had been writing about the project to a second address
+since the acceptance. Every message from Love Burn about this project
+is listed below; its general ticket newsletters are not. This log records what
+each message establishes. It is not the correspondence itself: the messages
+stay in the mailboxes.
 
 Held back on purpose, because this repository is public: the grant amounts and
 the ticket and pass counts (the offer asks that amounts not be disclosed
-publicly), the personal acceptance link (the offer says not to share it), and
-private contact details.
+publicly), the ticket and pass codes, personal links (the acceptance form,
+account set-up and meeting invitations), and private contact details.
 
 Times are Denver time: MDT before November 1, 2026, MST after.
 
@@ -19,25 +21,20 @@ Times are Denver time: MDT before November 1, 2026, MST after.
 | --- | --- | --- |
 | Was the proposal received? | Yes | Message 1 |
 | Is there an official Art Committee Offer Notice? | Yes, an Art Grant Offer | Message 2 |
-| Was the offer accepted? | Andrew reports submitting the acceptance form. The date is not recorded | Andrew's report, December 10, 2026 |
-| Is there written confirmation of the acceptance? | **No.** No message in the mailbox confirms it | Searches below |
-| Have the Artist Sponsor ticket codes arrived? | No | Searches below |
-| Has Love Burn been asked to confirm? | Yes. No reply yet as of December 12, 2026 | Message 4 |
+| Was the offer accepted? | Yes. Love Burn confirmed receiving the acceptance form on November 16, 2026, two days before the date it asked for | Message 5 |
+| Have the Artist Sponsor ticket codes arrived? | Yes, on November 23, 2026, with the vehicle pass code. Whether they have been redeemed is not recorded | Message 7 |
+| Has the Ops request been filed? | **Not evidenced.** Love Burn's last reminder, on December 21, 2026, said it was not in yet | Message 8 |
+| Has any grant money arrived? | Not evidenced. The offer says funds come at checkpoints; messages 5 to 9 give no dates for them | Messages 2 and 5 to 9 |
+| Has the Art Director answered message 4? | No direct reply as of December 27, 2026. Other messages answer part of it, as set out there | Messages 5 to 8 |
 
-The offer does not promise a confirmation email. It promises ticket codes
-within 10 to 15 business days of the completed form. The acceptance form is a
-hosted web form; such a form emails a receipt only when its owner has set one
-up, so the absence of an email does not show that the form was not received.
-
-**Open risk.** The offer asked for acceptance by Wednesday, November 18, 2026.
-If the form went in by then, the 10 to 15 business day window for ticket codes
-ended around December 10, 2026 with nothing received. If it went in later, it
-was past the stated date. Until Love Burn confirms it, the acceptance is
-reported, not evidenced.
+**Open risk.** The Ops request tells Love Burn's operations team about arrival,
+power, heavy equipment help, light towers and generators. Love Burn asked for
+it "as soon as possible, before it closes" and gave no closing date.
 
 ## Messages
 
-Four messages in two threads.
+Messages 1 to 4 are in the first mailbox and were logged on December 11 and 12.
+Messages 5 to 9 were found on December 27, so the numbers are not in date order.
 
 ### 1. Submission confirmation, received
 
@@ -122,9 +119,94 @@ received and that nothing else is needed to accept. It then asks four things:
 
 It adds that the team will most likely camp with a co-artist.
 
+No direct reply had arrived by December 27, 2026. What other messages settle:
+
+- **Acceptance:** confirmed by message 5, which had already gone to the second
+  mailbox when this was sent.
+- **Tickets:** the codes and the vehicle pass came in message 7.
+- **Updates:** messages 5 and 6 ask for build photos and progress videos, with
+  no dates.
+- **Power:** it goes in the Ops request, message 8. **Placement:** message 7
+  gives a placement contact, but no decision has been received.
+- **Funds:** still unanswered.
+
+### 5. Acceptance form received
+
+| Field | Value |
+| --- | --- |
+| Date | Monday, November 16, 2026, 1:10 PM MST |
+| From | Love Burn Art Committee, `art@theloveburn.com` |
+| Subject | Welcome Art Acceptance: Zencelades - Congrats Form Received for Love Burn 2027 Let's Get Building! |
+
+Thanks Andrew for accepting the Formal Grant Offer. This is the written
+confirmation of the acceptance. It repeats the dates: installed and ready by
+early evening on Wednesday, February 10, 2027; art kept available through
+Sunday night; strike from Monday, February 15, complete on Tuesday,
+February 16 unless otherwise approved. It says ticket codes will follow, and
+asks for build photos and progress videos at `art@theloveburn.com`, copied to
+`graphics@theloveburn.com`.
+
+### 6. Graphics gift, sent twice
+
+| Field | Value |
+| --- | --- |
+| Date | Wednesday, November 18, 2026, 9:27 AM MST, and Monday, November 23, 2026, 3:12 PM MST |
+| From | Love Burn Art Committee, `art@theloveburn.com` |
+| Subject | Graphics Gift: Zencelades for Love Burn 2027 |
+
+Offers a custom graphic and frame, made by a Love Burn graphics volunteer from
+the proposal, for the project to use. Repeats the request for build photos.
+
+### 7. Ticket codes
+
+| Field | Value |
+| --- | --- |
+| Date | Monday, November 23, 2026, 2:23 PM MST |
+| From | Love Burn Art Ticket Team, `art@theloveburn.com` |
+| Subject | TICKET CODES Love Burn 2027: Zencelades |
+
+Carries the Artist Sponsor ticket codes and the vehicle pass code. What it
+asks for:
+
+- Redeem the artist's own ticket first, and all of them as soon as possible.
+- If the codes do not match the offer, email the Art Director immediately.
+- Collect any money, or agree work schedules, before handing out a code.
+- Tickets do not include parking, and RV passes are separate.
+- Breakdown is complete before 3 PM on Tuesday, February 16, 2027 unless
+  arranged otherwise, with a Leave No Trace exit scheduled with that team.
+- Placement questions go to `placement@theloveburn.com`.
+
+### 8. Ops request, and three reminders
+
+| Field | Value |
+| --- | --- |
+| Date | Wednesday, December 16, 2026, 11:14 AM MST; reminders on December 17, 19 and 21 |
+| From | LB.os (Love Burn), `lbos@theloveburn.com` |
+| Subject | Fill Out Your Love Burn Ops Request in LB.os as Soon as You Can |
+
+Sent to the first mailbox. Says Zencelades is approved for Love Burn 2027 and
+asks for an Ops request in LB.os, Love Burn's new operations system. Answers
+can be changed after they are sent. The reminders say the request is due now
+and stop once it is filed, even if every answer is no. Questions go to
+`ops@theloveburn.com`.
+
+### 9. Artist chat invitation
+
+| Field | Value |
+| --- | --- |
+| Date | Thursday, December 17, 2026, 6:51 AM MST |
+| From | Love Burn Artists 2027, `art@theloveburn.com` |
+| Subject | Artist Chat & Zoom for Love Burn 2027: Zencelades |
+
+Invites granted artists to a WhatsApp group and to a Zoom call with the art
+committee on Wednesday, December 23, 2026, 7:30 PM Eastern. Repeats that the
+project is approved. Whether Andrew joined either is not recorded.
+
 ## What was searched
 
-All on December 11, 2026, across every folder unless a folder is named.
+### December 11, 2026: the first mailbox
+
+Across every folder unless a folder is named.
 
 | Search | Result |
 | --- | --- |
@@ -139,10 +221,21 @@ All on December 11, 2026, across every folder unless a folder is named.
 | Spam since November 1, 2026 | Ten messages, none related |
 | Trash since November 1, 2026 | Empty |
 
-Not checked: any other mailbox, in case the acceptance form was filled in with
-a different address.
+### December 27, 2026: every signed-in account
+
+One search in each account, across every folder including Spam and Trash, since
+September 1, 2026: loveburn, "love burn", theloveburn, zencelades or enceladus.
+
+| Account | Result |
+| --- | --- |
+| First mailbox | Messages 1 to 4 and 8 |
+| Second mailbox | Messages 5, 6, 7 and 9, general ticket newsletters, and private notes that are not Love Burn correspondence |
+| Work mailbox | Nothing from Love Burn |
+
+Not checked: two other accounts that were signed in on December 11 and were not
+on December 27.
 
 ## Next step
 
-Wait for the Art Director's reply to message 4, then record it here. The
-acceptance stays unconfirmed until that reply says otherwise.
+File the Ops request in LB.os, then record it here. Record the Art Director's
+answer to message 4 when it comes; the funds question is the part still open.

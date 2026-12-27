@@ -67,7 +67,10 @@ this checkpoint does not claim a merge, new deployment or completed project.
 The current physical brief remains an occupied sphere, $3,000 total DIY target,
 clear-front triangle/ring holder, detachable lander legs and conditional aerial
 rig. Truck mounting is deferred. Rendered studies are not construction approval.
-Andrew supplied a grant-submission acknowledgment; no award is evidenced.
+Love Burn offered Zencelades an Art Grant on November 7, 2026 and confirmed
+Andrew's acceptance on November 16. No grant payment, placement decision or
+filed Ops request is evidenced yet; the
+[correspondence log](docs/love-burn-comms.md) has the detail.
 
 ## Earlier checkpoints
 

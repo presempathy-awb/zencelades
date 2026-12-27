@@ -74,11 +74,13 @@ back as 88 part/resource records plus 24 tasks. The private receipt is held in
 Codex state; no private item IDs belong in the public repository. This proves
 the import, not live website integration, pricing completeness or purchases.
 
-Andrew supplied an application-submission acknowledgment. That establishes the
-reported submission, not a grant or placement award. Only an official Art
-Committee Offer Notice establishes an offer. A separate theme-camp application
-and OPS follow-up remain part of the event work. No authoritative grant closing
-hour was established by the date-only sources.
+Grant status, updated December 27, 2026: Love Burn's Art Committee sent its
+official Art Grant Offer on November 7 and confirmed Andrew's acceptance on
+November 16 ([correspondence log](love-burn-comms.md)). That establishes an
+accepted grant, not a payment or a placement decision. The art is due installed
+and working by sunset on Wednesday, February 10, 2027. Love Burn's Ops request
+is due and no filing is evidenced. A separate theme-camp application remains
+part of the event work.
 
 ## Current gates and verification scope
 
