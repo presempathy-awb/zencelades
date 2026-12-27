@@ -4,7 +4,7 @@
 # Fail unless every non-merge commit in BASE..HEAD carries
 # "Signed-off-by: <its author>", unless the pull request was opened by a
 # maintainer account listed in MAINTAINERS at BASE: then every commit in the range
-# is exempt, and the maintainer certifies after reading, through the sign-off ledger
+# is exempt, and the maintainer is expected to certify after reading, through the sign-off ledger
 # on the signoff-ledger branch (procedure: AUTHORSHIP.md), which this script does
 # not read. An agent never writes a human's
 # sign-off. The exemption keys on the forge account that opened the pull request
@@ -65,7 +65,7 @@ if [[ -n ${opener} ]]; then
 		# The login matched a MAINTAINERS line, which the repository holds; it is still printed
 		# through shown, as the author is. The revisions beside it are the hashes git rev-parse
 		# printed, so nothing a contributor typed reaches this line unfiltered.
-		printf '%s\n' "pull request opened by maintainer account '$(shown "${opener}")': every commit in ${base:0:12}..${head:0:12} is exempt from the per-commit sign-off; the maintainer certifies after reading, through the project's sign-off ledger on the signoff-ledger branch (procedure: AUTHORSHIP.md), which this check does not read"
+		printf '%s\n' "pull request opened by maintainer account '$(shown "${opener}")': every commit in ${base:0:12}..${head:0:12} is exempt from the per-commit sign-off; the maintainer is expected to certify after reading, through the project's sign-off ledger on the signoff-ledger branch (procedure: AUTHORSHIP.md), which this check does not read"
 		exit 0
 	fi
 fi

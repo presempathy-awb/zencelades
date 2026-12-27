@@ -17,9 +17,13 @@ prints the ones with no `license` or `licenses` value (npm's `UNLICENSED`,
 SPDX's `NONE`, which states no licence, and `NOASSERTION`, which states nothing,
 are each a gap, in any case, as a string, a `{type}` object or a list of them),
 and exits
-1 when there are any, when a link or a folder could not be vouched for or read, or
-when no package was found at all: an install that left nothing behind must not
-pass. It exits 2 on a bad invocation, a root it
+1 when there are any, when a link or a folder could not be vouched for or read or
+an entry could not be looked at,
+when a package's package.json could not be read,
+when no package was found at all (an install that left nothing behind must not
+pass), and when a project it was given is missing, no folder, outside the tree or
+one it cannot look at, or is not installed: its node_modules is missing, no
+folder, one it cannot look at, or holds no package. It exits 2 on a bad invocation, a root it
 cannot look at or that is no folder, and a platform that cannot open a file
 without following a link or waiting (no O_NOFOLLOW or O_NONBLOCK). Dev
 dependencies are included: the
@@ -216,7 +220,7 @@ def holds_a_package(node_modules, manifests, accepted):
     link to one that the walk vouches for (a pnpm or workspace link), or a vouched scope link
     (node_modules/@scope) whose real target holds a package root the walk recorded. Every path here
     is a real one: the walk follows no link under the resolved root, and realpath (not strict)
-    raises on no link a vouched one could be."""
+    never raises on a link the walk could vouch for."""
     packages = [manifest.parent for manifest in manifests]
     packages += [link for link in accepted if at_package_place(link)]
     if any(install_of(package) == node_modules for package in packages):
@@ -369,7 +373,7 @@ def main(argv=None):
     # sentence would name the wrong cause.
     reported = [Path(exc.filename) for _, exc in unread if exc.filename] + sorted(refused)
     for project in argv[2:]:
-        # Python 3.12's Path.resolve raises RuntimeError on a loop of links, and every version
+        # Up to Python 3.12, Path.resolve raises RuntimeError on a loop of links, and every version
         # raises ValueError on a NUL byte, before looked_at could name either: the project is
         # named, the next still checked. From 3.13 resolve (not strict) raises nothing on a loop,
         # and looked_at below names it; an OSError is caught too, with its reason, should a platform

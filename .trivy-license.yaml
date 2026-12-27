@@ -4,13 +4,19 @@
 #     --severity UNKNOWN,HIGH,CRITICAL --exit-code 1 .
 # Categories map to severities: forbidden CRITICAL, restricted HIGH,
 # reciprocal MEDIUM, notice/permissive/unencumbered LOW, unknown UNKNOWN.
-# Only `forbidden` and `restricted` are set here; the other categories keep
-# Trivy's defaults (MPL/EPL/CDDL reciprocal, MIT/BSD/Apache notice).
+# Only `forbidden` and `restricted` categories are set here; the other
+# categories keep Trivy's defaults (MPL/EPL/CDDL reciprocal, MIT/BSD/Apache
+# notice). The exact MIT-CMU entry under `ignored` drops Trivy's UNKNOWN result
+# before categorisation, so it cannot fail the gate.
 # A licence listed in both wins as forbidden: that list is checked first.
 # A category set here replaces Trivy's whole default list for it, so an
 # exception goes under `ignored` (CONTRIBUTING.md), never a new category: an id
 # listed there is dropped before any category, `restricted` included, applies.
 license:
+  ignored:
+    # SHORTCUT: Trivy 0.72.0 reports this approved SPDX licence as UNKNOWN;
+    # remove the exception when Trivy classifies MIT-CMU as a notice licence.
+    - MIT-CMU
   # Terms a shipped or hosted closed build cannot meet: source disclosure of
   # the combined work, network or service copyleft, a production-use bar, or
   # a non-commercial restriction.

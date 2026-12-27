@@ -4,7 +4,7 @@ This file says who the author of zencelades is, how the commit history records t
 
 ## Author of record
 
-zencelades is authored by the people who direct, select, arrange, modify and review its code and documentation, and the copyright is held by Andrew Briscoe and the zencelades contributors (see NOTICE and the LICENSE files). Contributors hold the copyright in their own contributions and license them under the terms in CONTRIBUTING.md.
+zencelades is authored by the people who direct, select, arrange, modify and review its code and documentation. Its copyright notices (NOTICE and the LICENSE files) name Andrew Briscoe and the zencelades contributors; that does not make the whole jointly owned: each holder has the copyright in their own contributions only. Contributors license theirs under the terms in CONTRIBUTING.md.
 
 ## AI assistants are tools
 
