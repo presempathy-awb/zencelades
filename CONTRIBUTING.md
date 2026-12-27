@@ -51,7 +51,7 @@ scan, not to that dependency alone). Never start a `reciprocal` list for it: a c
 file sets replaces Trivy's whole default list, and MPL-2.0, EPL and CDDL would fail.
 Then add the licence string pip-licenses prints for it to `PY_ALLOW` where Python applies,
 and for a Go module or a Rust
-crate add the tool's own allow entry (go-licenses `--ignore`, `deny.toml`), since those
+crate add the tool's own allow entry (go-licenses `--ignore` with the module's path, `deny.toml`), since those
 tools never read the Trivy file. Anything else the policy rejects is replaced in the
 same pull request.
 
@@ -69,8 +69,8 @@ commit someone else authored needs that person's own sign-off. A workflow on eac
 ## Headers
 
 Keep every existing copyright line and `SPDX-License-Identifier:` header. A new
-source file starts with `SPDX-License-Identifier: MIT OR Apache-2.0` and a copyright
-line; files that still lack a header are the maintainers' to complete, not a
+source file of code or tooling starts with `SPDX-License-Identifier: MIT OR Apache-2.0`
+and a copyright line; files that still lack a header are the maintainers' to complete, not a
 contributor's. You may add your own copyright line to files you change
 substantially.
 
