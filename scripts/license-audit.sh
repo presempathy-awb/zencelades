@@ -7,8 +7,9 @@
 # sub-project (a lockfile in a folder the walk skips, an installed, vendored,
 # built or generated tree or a testdata fixture, as project_dirs lists them, makes
 # no project; Trivy still reads the whole tree, and license_gaps.py does whenever at
-# least one Node lockfile lies outside those folders), and each Node project must have
-# its packages installed. Policy files: deny.toml
+# least one Node lockfile lies outside those folders), and each Node project's
+# node_modules must hold at least one installed package.
+# Policy files: deny.toml
 # (Rust; a project's own, else the root's), .trivy-license.yaml (Node, Go,
 # licence text), PY_ALLOW below (Python). A dependency with no licence at all
 # fails too: cargo-deny and pip-licenses reject it, and license_gaps.py (Node)
@@ -94,7 +95,7 @@ command -v timeout >/dev/null 2>&1 || command -v gtimeout >/dev/null 2>&1 ||
 
 # pip-licenses reports names, not SPDX ids, and the same licence appears in
 # several spellings (Trove classifier or metadata). Both forms are listed.
-PY_ALLOW='MIT License;MIT;Apache Software License;Apache-2.0;Apache License 2.0;Apache 2.0;BSD License;BSD-2-Clause;BSD-3-Clause;ISC License (ISCL);ISC;Python Software Foundation License;PSF-2.0;Mozilla Public License 2.0 (MPL 2.0);MPL-2.0;The Unlicense (Unlicense);Unlicense;Zero-Clause BSD (0BSD);0BSD;CC0-1.0;Public Domain;zlib/libpng License;Zlib;MIT OR Apache-2.0;Apache-2.0 OR MIT;Apache-2.0 OR BSD-2-Clause;BSD-2-Clause OR Apache-2.0'
+PY_ALLOW='MIT License;MIT;MIT-CMU;Apache Software License;Apache-2.0;Apache License 2.0;Apache 2.0;BSD License;BSD-2-Clause;BSD-3-Clause;3-Clause BSD License;ISC License (ISCL);ISC;Python Software Foundation License;PSF-2.0;Mozilla Public License 2.0 (MPL 2.0);MPL-2.0;The Unlicense (Unlicense);Unlicense;Zero-Clause BSD (0BSD);0BSD;CC0-1.0;Public Domain;zlib/libpng License;Zlib;MIT OR Apache-2.0;Apache-2.0 OR MIT;Apache-2.0 OR BSD-2-Clause;BSD-2-Clause OR Apache-2.0'
 
 # Every folder that holds one of the named files, the root as ".", one per line. The skipped
 # names follow SKIP_DIRS in legal-index's templates/oss/oss_setup.py (the kit this script comes
@@ -182,7 +183,7 @@ node_dirs="$(project_dirs bun.lock bun.lockb package-lock.json pnpm-lock.yaml ya
 if [[ -n ${node_dirs} ]]; then
 	node_projects=()
 	while IFS= read -r d; do node_projects+=("${d}"); done <<<"${node_dirs}"
-	echo "== Node: each project installed, and installed packages with no licence field (Trivy skips them)"
+	echo "== Node: each project's node_modules holds a package, and installed packages with no licence field (Trivy skips them)"
 	bounded python3 scripts/license_gaps.py node . "${node_projects[@]}" || status=1
 fi
 
