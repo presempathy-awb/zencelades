@@ -1,0 +1,137 @@
+name: Licence audit
+
+# The kit's licence audit, scripts/license-audit.sh, on every pull request that changes a
+# lockfile, a manifest, a licence policy or the audit itself (legal-index D44, D45 and D46:
+# piloted on the projects the kit's LICENSE_AUDIT_PILOT lists before the fleet takes it).
+# Every tool is a pinned version checked against the sha256 written below before it is unpacked.
+# Trivy, cargo-deny, uv, CPython and bun come from the Gitea package mirror (org `mirrors`), so
+# those five downloads never meet github.com's rate limit; a dependency that `bun install` or the
+# audit fetches from github.com still can. The mirror holds no Rust or Go toolchain: Rust's
+# cargo and rustc come from static.rust-lang.org and Go from go.dev's download server, each pinned
+# to the sha256 its publisher lists (D46). A toolchain already on the runner is not used. Trivy's
+# databases come from mirror.gcr.io under the floating tags below, unpinned, as in the projects' own
+# checks.
+# The audit is the pull request's own copy, against the pull request's own policy files: a
+# change to either is in the diff a reviewer reads.
+"on":
+  pull_request:
+    paths:
+      - "**/Cargo.lock"
+      - "**/Cargo.toml"
+      - "**/deny.toml"
+      - "**/bun.lock"
+      - "**/bun.lockb"
+      - "**/package.json"
+      - "**/package-lock.json"
+      - "**/pnpm-lock.yaml"
+      - "**/yarn.lock"
+      - "**/uv.lock"
+      - "**/pyproject.toml"
+      - "**/go.mod"
+      - "**/go.sum"
+      - ".trivy-license.yaml"
+      - "scripts/license-audit.sh"
+      - "scripts/license_gaps.py"
+      - ".gitea/workflows/license-audit.yml"
+
+permissions:
+  contents: read
+
+env:
+  MIRROR: https://git.telpher.stream/api/packages/mirrors/generic
+  TRIVY_DB_REPOSITORY: mirror.gcr.io/aquasec/trivy-db:2
+  TRIVY_JAVA_DB_REPOSITORY: mirror.gcr.io/aquasec/trivy-java-db:1
+  TRIVY_CHECKS_BUNDLE_REPOSITORY: mirror.gcr.io/aquasec/trivy-checks:2
+  # uv uses the Python fetched below and never downloads one of its own.
+  UV_PYTHON_DOWNLOADS: never
+
+jobs:
+  audit:
+    name: Licence audit
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      # actions/checkout v4.2.2, resolved on this Gitea, which mirrors it.
+      - name: Check out repository
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Install the audit's tools (the Gitea mirror; Rust and Go from their publishers)
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ "$(uname -m)" != x86_64 ]]; then
+            echo "::error::the audit's tools are pinned for x86_64 only, and this runner is $(uname -m)"
+            exit 1
+          fi
+          tools="${RUNNER_TEMP}/licence-audit-tools"
+          mkdir -p "${tools}/bin"
+          # fetch PACKAGE VERSION FILE SHA256: one file from the mirror, refused unless its sha256 matches.
+          fetch() {
+            curl --proto '=https' -fsSL --retry 3 -o "${tools}/$3" "${MIRROR}/$1/$2/$3"
+            printf '%s  %s\n' "$4" "${tools}/$3" | sha256sum --check --strict
+          }
+          # Called as an `if` test, where `set -e` does not reach, so a failing `git ls-files` stops the
+          # step here instead of skipping a pinned tool.
+          tracked() { local found; found="$(git ls-files -- "$@")" || exit 1; [[ -n "$found" ]]; }
+          fetch aquasecurity-trivy v0.75.0 trivy_0.75.0_Linux-64bit.tar.gz \
+            c6e65abddb348e25f10549df887045629cf28cc72453cd1c63acb717316b3f3f
+          tar -xzf "${tools}/trivy_0.75.0_Linux-64bit.tar.gz" -C "${tools}/bin" trivy
+          if tracked '*Cargo.lock'; then
+            fetch EmbarkStudios-cargo-deny 0.20.2 cargo-deny-0.20.2-x86_64-unknown-linux-musl.tar.gz \
+              9f12ed4c49936e09b48bf862b595cde2fe64fcbd9d74dfacac6131ca824c8d5f
+            tar -xzf "${tools}/cargo-deny-0.20.2-x86_64-unknown-linux-musl.tar.gz" -C "${tools}/bin" \
+              --strip-components=1 cargo-deny-0.20.2-x86_64-unknown-linux-musl/cargo-deny
+            # Rust 1.101.0 (rustc 4fe83d837, built 2026-12-22) from the stable channel manifest of
+            # 2026-12-24, whose sha256 values these are: cargo and rustc are all `cargo metadata` needs.
+            rust="https://static.rust-lang.org/dist/2026-12-24"
+            for part in cargo:3e345d27736d3fd84da125f6d9023c493bceaa3a8a6d5007cb3988a28fbca20e \
+                rustc:e4b015cbd2cc8abd44ab79e97f813e9f6053069ef1cb3093829d2f25e1a6baed; do
+              file="${part%%:*}-1.101.0-x86_64-unknown-linux-gnu"
+              curl --proto '=https' -fsSL --retry 3 -o "${tools}/${file}.tar.xz" "${rust}/${file}.tar.xz"
+              printf '%s  %s\n' "${part#*:}" "${tools}/${file}.tar.xz" | sha256sum --check --strict
+              python3 -m tarfile -e "${tools}/${file}.tar.xz" "${tools}"
+              "${tools}/${file}/install.sh" --prefix="${tools}/rust" --disable-ldconfig >/dev/null
+            done
+            printf '%s\n' "${tools}/rust/bin" >> "${GITHUB_PATH}"
+          fi
+          if tracked '*uv.lock'; then
+            fetch astral-sh-uv 0.12.17 uv-x86_64-unknown-linux-gnu.tar.gz \
+              fa82fd8dde8e8eefdecada6aa0889666556cfceb690d06e0c3bca49eb3070a63
+            tar -xzf "${tools}/uv-x86_64-unknown-linux-gnu.tar.gz" -C "${tools}/bin" \
+              --strip-components=1 uv-x86_64-unknown-linux-gnu/uv
+            fetch astral-sh-python-build-standalone 20260929 \
+              cpython-3.14.7%2B20260929-x86_64-unknown-linux-gnu-install_only_stripped.tar.gz \
+              da5357f47b1d9c8d4c439004d463d893ef688a44c27438a62b47073d26d1377e
+            tar -xzf "${tools}/cpython-3.14.7%2B20260929-x86_64-unknown-linux-gnu-install_only_stripped.tar.gz" -C "${tools}"
+            printf 'UV_PYTHON=%s\n' "${tools}/python/bin/python3" >> "${GITHUB_ENV}"
+          fi
+          if tracked '*go.mod'; then
+            # Go 1.27.5; the sha256 is the one go.dev/dl lists for this file.
+            curl --proto '=https' -fsSL --retry 3 -o "${tools}/go1.27.5.linux-amd64.tar.gz" https://dl.google.com/go/go1.27.5.linux-amd64.tar.gz
+            printf '%s  %s\n' 174b28eaedab04ef98bf14ee72d24122d14f66fcde618c76028b61d9f88fff91 \
+              "${tools}/go1.27.5.linux-amd64.tar.gz" | sha256sum --check --strict
+            tar -xzf "${tools}/go1.27.5.linux-amd64.tar.gz" -C "${tools}"
+            printf '%s\n' "${tools}/go/bin" >> "${GITHUB_PATH}"
+          fi
+          if tracked '*bun.lock' '*bun.lockb'; then
+            fetch oven-sh-bun bun-v1.4.5 bun-linux-x64.zip \
+              94559b3b528995a49452f9f2404cec74f2efd7d06e0a000a8cd214b02c3666eb
+            python3 -m zipfile -e "${tools}/bun-linux-x64.zip" "${tools}"
+            install -m 0755 "${tools}/bun-linux-x64/bun" "${tools}/bin/bun"
+          fi
+          printf '%s\n' "${tools}/bin" >> "${GITHUB_PATH}"
+      # The audit reads each Node project's installed packages, so each folder with a bun lockfile
+      # is installed first, once, from its lockfile alone and without running any package's scripts.
+      # A Node project locked by npm, pnpm or yarn is not installed here, and the audit fails on it.
+      - name: Install Node projects
+        shell: bash
+        run: |
+          set -euo pipefail
+          git ls-files -z -- '*bun.lock' '*bun.lockb' | xargs -0 -r -n1 dirname | sort -u |
+            while IFS= read -r dir; do
+              (cd "${dir}" && bun install --frozen-lockfile --ignore-scripts)
+            done
+      - name: Audit the dependencies' licences
+        shell: bash
+        run: bash scripts/license-audit.sh
